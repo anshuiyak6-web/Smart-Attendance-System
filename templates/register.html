@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Register student</h1><div class="split">
+<form id="form" class="stack"><label>Name<input name="name" required></label><label>Roll number<input name="roll_number" required></label>
+<label>Department<input name="department" required></label><label>Semester<input name="semester" type="number" min="1" max="8" required></label>
+<label>Email<input name="email" type="email" required></label><label>Date of Birth<input name="dob" type="date" required></label>
+<label class="check"><input type="checkbox" name="consent" required>The student consents to face data being stored</label><button>Capture and register</button></form>
+<div><video id="video" autoplay muted playsinline></video><div class="row"><button id="start">Start camera</button><button id="stop">Stop camera</button></div><p id="status" class="note">Camera is off.</p></div></div>
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>{% endblock %}

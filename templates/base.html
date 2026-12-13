@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf" content="{{ csrf_token() }}"><title>Smart Attendance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+{% if session.admin %}<nav><strong>Smart Attendance</strong>
+<a href="/">Dashboard</a><a href="/register">Register student</a><a href="/students">Students</a><a href="/live">Live recognition</a>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Log out</button></form></nav>{% endif %}
+<main>{% for m in get_flashed_messages() %}<p class="note">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>

@@ -1,0 +1,11 @@
+# Use Python 3.11
+Flask==3.0.3
+python-dotenv==1.0.1
+tzdata
+numpy==1.26.4
+Pillow==10.2.0
+opencv-python==4.10.0.84
+torch==2.2.2
+torchvision==0.17.2
+facenet-pytorch==2.6.0
+pytest==8.3.3

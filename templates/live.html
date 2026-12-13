@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Live recognition</h1><label>Session name<input id="session" value="General"></label>
+<video id="video" autoplay muted playsinline></video><div class="row"><button id="start">Start camera</button><button id="stop">Stop camera</button></div>
+<p id="status" class="note">Camera is off.</p><script src="{{ url_for('static', filename='js/camera.js') }}"></script>{% endblock %}

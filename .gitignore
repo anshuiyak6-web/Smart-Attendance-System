@@ -1,0 +1,9 @@
+venv/
+.env
+__pycache__/
+*.pyc
+database/*.db
+# never commit face data or model weights
+face_data/
+*.pt
+.pytest_cache/

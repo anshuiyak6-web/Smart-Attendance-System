@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>Attendance register, {{ date }}</h1>
+<div class="stats"><p><b>{{ total }}</b>Registered</p><p><b>{{ present }}</b>Present</p><p><b>{{ total - present }}</b>Absent</p><p><b>{{ percent }}%</b>Attendance</p></div>
+<progress max="100" value="{{ percent }}"></progress>
+<form class="row"><input type="date" name="date" value="{{ date }}"><input name="q" placeholder="Name, roll or department" value="{{ request.args.q }}"><button>Filter</button>
+<a href="{{ url_for('export', date=date, q=request.args.q) }}">Download CSV</a></form>
+<div class="scroll"><table><tr><th>Roll</th><th>Name</th><th>Department</th><th>Time</th><th>Session</th></tr>
+{% for r in rows %}<tr><td>{{ r.roll_number }}</td><td>{{ r.name }}</td><td>{{ r.department }}</td><td>{{ r.time }}</td><td>{{ r.session_id }}</td></tr>
+{% else %}<tr><td colspan="5">No attendance yet. Start live recognition to mark it.</td></tr>{% endfor %}</table></div>{% endblock %}
